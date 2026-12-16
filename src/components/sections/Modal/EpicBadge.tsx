@@ -38,7 +38,7 @@ const EpicBadge = ({ modalItem }: EpicBadgeProps) => {
             if (searchParams.get('epic_id')) {
                 route(setSearchParams, 'epic_id', newEpic)
             }
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to delete list')
         }
     }

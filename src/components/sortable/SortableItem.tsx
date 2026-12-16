@@ -116,7 +116,7 @@ export const Item: FC<{
     isOverlay?: boolean
     setDeleteItem?: React.Dispatch<React.SetStateAction<TaskI | null>>
 }> = ({ item, activeId, isOverlay = false, setDeleteItem }) => {
-    const [_, setSearchParams] = useSearchParams()
+    const [, setSearchParams] = useSearchParams()
 
     const handleClick = (e: {
         nativeEvent: { button: number }
@@ -143,7 +143,7 @@ export const Item: FC<{
                 [IS_HIGHLIGHTED_TASK_COLUMN]: !item.is_highlighted_task,
                 [LAST_CHANGED_COLUMN]: new Date().toISOString(),
             })
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to update highlight task')
         }
     }

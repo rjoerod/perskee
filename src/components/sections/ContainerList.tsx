@@ -438,7 +438,7 @@ function ContainerList({
 
             setActive(null)
         },
-        [sortedListItems, items, findContainer, boardId, listData, allItems]
+        [sortedListItems, items, findContainer, listData, allItems]
     )
 
     /**

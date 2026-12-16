@@ -11,7 +11,7 @@ const Filters = ({
 }: {
     epicFilterIds: UniqueIdentifier[] | null
 }) => {
-    const [_, setSearchParams] = useSearchParams()
+    const [, setSearchParams] = useSearchParams()
 
     const data = useEpics()
 

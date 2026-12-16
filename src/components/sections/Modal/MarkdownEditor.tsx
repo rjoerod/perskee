@@ -33,7 +33,7 @@ const MarkdownEditor = ({ modalItem }: MarkdownEditorProps) => {
                 [DESCRIPTION_COLUMN]: value,
                 [LAST_CHANGED_COLUMN]: new Date().toISOString(),
             })
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to delete list')
         } finally {
             setShowEditor(false)
@@ -41,7 +41,7 @@ const MarkdownEditor = ({ modalItem }: MarkdownEditorProps) => {
     }
 
     const onEditorOpen = (e: React.SyntheticEvent<HTMLElement>) => {
-        var element = e.target as HTMLElement
+        const element = e.target as HTMLElement
         if (element.tagName.toLowerCase() === 'a') return
 
         setShowEditor(true)

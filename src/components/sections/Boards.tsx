@@ -20,7 +20,7 @@ function useBoards() {
 }
 
 const Boards = ({ currentBoardId }: { currentBoardId: UniqueIdentifier }) => {
-    const [_, setSearchParams] = useSearchParams()
+    const [, setSearchParams] = useSearchParams()
 
     const { data } = useBoards()
 

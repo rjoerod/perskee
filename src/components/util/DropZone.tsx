@@ -9,7 +9,7 @@ function DropZone() {
     const [showConfirmation, setShowConfirmation] = useState(false)
     const [pendingFile, setPendingFile] = useState<File | null>(null)
 
-    const onDrop = useCallback(async (acceptedFiles: any[]) => {
+    const onDrop = useCallback(async (acceptedFiles: File[]) => {
         const file = acceptedFiles[0]
         if (file) {
             setPendingFile(file)

@@ -65,7 +65,7 @@ export const Container: FC<{
 
                 try {
                     await db.lists.delete(Number(list.id))
-                } catch (e) {
+                } catch {
                     ToastMessage('Failed to delete list')
                 }
             },
@@ -93,7 +93,7 @@ export const Container: FC<{
                                     await db.lists.update(Number(list.id), {
                                         [NAME_COLUMN]: value,
                                     })
-                                } catch (e) {
+                                } catch {
                                     ToastMessage('Failed to add list')
                                 }
                             }
