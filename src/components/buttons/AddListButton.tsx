@@ -13,7 +13,7 @@ const AddListButton = ({ boardId, nextSortedOrder }: AddListButtonProps) => {
         try {
             const newList = new List(boardId, nextSortedOrder, name)
             await db.lists.add(newList)
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to add list')
         }
     }

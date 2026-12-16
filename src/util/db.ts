@@ -11,25 +11,23 @@ export class PerskeeDB extends Dexie {
     constructor() {
         super('PerskeeDB')
 
-        var db = this
-
-        db.version(1).stores({
+        this.version(1).stores({
             boards: '++id', // Primary key and indexed props
             lists: '++id, board_id',
             tasks: '++id, list_id, epic_id, is_epic',
         })
 
-        db.version(2).stores({
+        this.version(2).stores({
             boards: '++id',
             lists: '++id, board_id',
             tasks: '++id, list_id, epic_id, is_epic, is_archived',
             settings: '++id',
         })
 
-        this.boards = db.table('boards')
-        this.lists = db.table('lists')
-        this.tasks = db.table('tasks')
-        this.settings = db.table('settings')
+        this.boards = this.table('boards')
+        this.lists = this.table('lists')
+        this.tasks = this.table('tasks')
+        this.settings = this.table('settings')
         this.lists.mapToClass(List)
         this.tasks.mapToClass(Task)
     }

@@ -9,7 +9,7 @@ interface TaskFiltersModalProps {
 }
 
 const TaskFilters = ({ openModal, openArchiveModal }: TaskFiltersModalProps) => {
-    const [_, setSearchParams] = useSearchParams()
+    const [, setSearchParams] = useSearchParams()
 
     const resetFilters = () => {
         route(setSearchParams, 'epic_id', '')

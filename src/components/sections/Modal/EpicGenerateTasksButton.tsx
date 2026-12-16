@@ -123,7 +123,7 @@ const EpicGenerateTasksButton = ({
             })
             await db.tasks.bulkAdd(finalTasks)
             setOpen(false)
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to generate tasks')
         }
     }

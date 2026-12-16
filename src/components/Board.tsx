@@ -102,8 +102,8 @@ const Board = () => {
     const task_id = searchParams?.get('task_id')
     const title = searchParams?.get('title') ?? ''
     const description = searchParams?.get('description') ?? ''
-    const highlightedTask = Number(searchParams?.get('highlighted')) ?? 0
-    const showArchived = Number(searchParams?.get('show_archived')) ?? 0
+    const highlightedTask = Number(searchParams?.get('highlighted') ?? 0)
+    const showArchived = Number(searchParams?.get('show_archived') ?? 0)
 
     const epicFilterIds = getQueryArray(epic_ids)
     const currentBoardId = getQueryNum(board_id) ?? 1
@@ -239,7 +239,7 @@ const Board = () => {
 
         try {
             await db.tasks.delete(Number(deleteItem.id))
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to delete task')
         } finally {
             setDeleteItem(null)
@@ -257,7 +257,7 @@ const Board = () => {
                 [IS_ARCHIVED_COLUMN]: 1,
                 [LAST_CHANGED_COLUMN]: new Date().toISOString(),
             })
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to archive task')
         } finally {
             setDeleteItem(null)

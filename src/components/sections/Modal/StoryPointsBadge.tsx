@@ -34,7 +34,7 @@ const StoryPointsBadge = ({ modalItem }: StoryPointsBadgeProps) => {
                 [STORY_POINT_COLUMN]: value,
                 [LAST_CHANGED_COLUMN]: new Date().toISOString(),
             })
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to delete list')
         } finally {
             setShowLabelInput(false)

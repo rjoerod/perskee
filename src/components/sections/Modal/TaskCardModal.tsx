@@ -33,7 +33,7 @@ interface TaskCardModalProps {
 
 function TaskCardModal({ modalItem }: TaskCardModalProps) {
     const [showLabelInput, setShowLabelInput] = useState(false)
-    const [_, setSearchParams] = useSearchParams()
+    const [, setSearchParams] = useSearchParams()
 
     const onClose = () => {
         route(setSearchParams, 'task_id', null)
@@ -50,7 +50,7 @@ function TaskCardModal({ modalItem }: TaskCardModalProps) {
                 [NAME_COLUMN]: value,
                 [LAST_CHANGED_COLUMN]: new Date().toISOString(),
             })
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to update name')
         } finally {
             setShowLabelInput(false)
@@ -68,7 +68,7 @@ function TaskCardModal({ modalItem }: TaskCardModalProps) {
                 [IS_HIGHLIGHTED_COLUMN]: value,
                 [LAST_CHANGED_COLUMN]: new Date().toISOString(),
             })
-        } catch (e) {
+        } catch {
             ToastMessage('Failed to update highlight flag')
         } finally {
             setShowLabelInput(false)
