@@ -145,7 +145,7 @@ function TaskCardModal({ modalItem }: TaskCardModalProps) {
                         </div>
                         <div className={styles.description}>
                             {modalItem && (
-                                <MarkdownEditor modalItem={modalItem} />
+                                <MarkdownEditor key={modalItem.id} modalItem={modalItem} />
                             )}
                         </div>
                         {modalItem && Boolean(modalItem.is_epic) && (

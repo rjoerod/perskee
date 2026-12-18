@@ -20,7 +20,6 @@
     box-shadow: 0 0 0 1px $color-ring;  // ring-1
     padding: $gap-4;
     border-radius: $radius-xs;
-    cursor: pointer;
 }
 
 .actionRow {
@@ -75,6 +74,18 @@
         margin-top: 0.5em;
         margin-bottom: 0.5em;
     }
+    :global(.task-list-item) {
+        list-style-type: none;
+    }
+    input[type='checkbox'] {
+        accent-color: $color-accent;
+        margin: 0 $gap-1 0 0;
+        vertical-align: middle;
+
+        &:enabled {
+            cursor: pointer;
+        }
+    }
 
     // Horizontal rule
     hr {
@@ -85,9 +96,10 @@
     // Code
     code {
         color: $color-text-primary;
-        background-color: $color-bg-card;
-        padding: 0.1em 0.3em;
+        background-color: $color-bg-card-alt;
+        padding: 0.15em 0.35em;
         border-radius: 0.25rem;
+        font-family: ui-monospace, Consolas, monospace;
         font-size: 0.875em;
     }
     pre {
